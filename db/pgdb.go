@@ -3,6 +3,7 @@ package db
 import (
 	"database/sql"
 	"fmt"
+	"log"
 
 	_ "github.com/lib/pq"
 )
@@ -16,7 +17,7 @@ const (
 )
 
 func Connect() int {
-	psqlInfo := fmt.Sprintf("host=%s port=%d user=%s password=%s db=%s sslmode=disable", host, port, user, password, db)
+	psqlInfo := fmt.Sprintf("host=%s port=%d user=%s password=%s database=%s sslmode=disable", host, port, user, password, db)
 
 	db, err := sql.Open("postgres", psqlInfo)
 
@@ -25,9 +26,9 @@ func Connect() int {
 	}
 	defer db.Close()
 
-	err = db.Ping()
-	if err != nil {
-		panic(err)
+	err2 := db.Ping()
+	if err2 != nil {
+		log.Fatal(err2)
 	}
 
 	fmt.Println("Database connected!")
