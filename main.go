@@ -48,16 +48,19 @@ func Login(w http.ResponseWriter, r *http.Request)     {}
 func Logout(w http.ResponseWriter, r *http.Request)    {}
 func Protected(w http.ResponseWriter, r *http.Request) {}
 func main() {
-	fmt.Println("Starting")
-
-	err := http.ListenAndServe(":8080", nil)
-	if err != nil {
-		log.Panicln(err)
-	}
 
 	http.HandleFunc("/login", Login)
 	http.HandleFunc("/register", Register)
 	http.HandleFunc("/Protected", Protected)
 	http.HandleFunc("/logout", Logout)
 	database.Connect()
+	fmt.Println("Starting")
+
+	err := http.ListenAndServe(":8080", nil)
+	if err != nil {
+		fmt.Println(err)
+		log.Panicln(err)
+
+	}
+	fmt.Println("Serving on :8080")
 }
