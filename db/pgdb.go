@@ -16,15 +16,17 @@ const (
 	db       = "login_portal"
 )
 
+var DB *sql.DB
+
 func Connect() int {
 	psqlInfo := fmt.Sprintf("host=%s port=%d user=%s password=%s database=%s sslmode=disable", host, port, user, password, db)
 
 	db, err := sql.Open("postgres", psqlInfo)
 
+	DB = db
 	if err != nil {
 		panic(err)
 	}
-	defer db.Close()
 
 	err2 := db.Ping()
 	if err2 != nil {
@@ -35,4 +37,7 @@ func Connect() int {
 
 	return 0
 
+}
+func Close() {
+	DB.Close()
 }
