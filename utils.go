@@ -9,3 +9,8 @@ func hashPassword(password string) (string, error) {
 
 	return string(bytes), err
 }
+
+func checkHashPassword(password string, hash string) bool {
+	err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(password))
+	return err == nil
+}
